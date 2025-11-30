@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduHub - Your Ultimate Study Partner</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #667eea;
+    --secondary: #764ba2;
+    --success: #51cf66;
+    --dark: #2d3748;
+    --light: #f7fafc;
+    --text: #2d3748;
+    --text-light: #718096;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    padding: 1rem 0;
+    z-index: 1000;
+    box-shadow: var(--shadow);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: white;
+    font-size: 1.5rem;
+}
+
+.logo i {
+    font-size: 2rem;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-menu a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+}
+
+.nav-menu a:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: white;
+    transition: 0.3s;
+    border-radius: 3px;
+}
+
+.hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8rem 2rem 4rem;
+    color: white;
+}
+
+.hero-content {
+    max-width: 900px;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    animation: fadeInUp 0.8s ease;
+}
+
+.hero-subtitle {
+    font-size: 1.3rem;
+    margin-bottom: 2.5rem;
+    opacity: 0.95;
+    animation: fadeInUp 0.8s ease 0.2s both;
+}
+
+.search-container {
+    display: flex;
+    max-width: 600px;
+    margin: 0 auto 3rem;
+    background: white;
+    border-radius: 50px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    animation: fadeInUp 0.8s ease 0.4s both;
+}
+
+.search-input {
+    flex: 1;
+    padding: 1.2rem 1.5rem;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    color: var(--text);
+}
+
+.search-btn {
+    padding: 1.2rem 2rem;
+    background: var(--success);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.search-btn:hover {
+    background: #40c057;
+    transform: scale(1.05);
+}
+
+.hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-top: 3rem;
+    animation: fadeInUp 0.8s ease 0.6s both;
+}
+
+.stat h3 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.stat p {
+    opacity: 0.9;
+}
+
+.section {
+    padding: 5rem 2rem;
+}
+
+.section-alt {
+    background: var(--light);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 1rem;
+    color: var(--dark);
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--text-light);
+    font-size: 1.1rem;
+    margin-bottom: 3rem;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: var(--shadow);
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg);
+}
+
+.card-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.card h3 {
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+    font-size: 1.4rem;
+}
+
+.card-subject {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.card p {
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+
+.card-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+.card-btn {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    background: linear-gradient(135deg, var(--success), #40c057);
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+.card-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(81, 207, 102, 0.4);
+}
+
+.resource-link {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+}
+
+.clear-btn {
+    display: block;
+    margin: 0 auto 2rem;
+    padding: 0.8rem 2rem;
+    background: var(--text-light);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.clear-btn:hover {
+    background: var(--dark);
+}
+
+.contact-form {
+    max-width: 600px;
+    margin: 0 auto;
+    background: white;
+    padding: 2.5rem;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 1rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: all 0.3s;
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.footer {
+    background: var(--dark);
+    color: white;
+    padding: 3rem 2rem 1rem;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.footer-section h3,
+.footer-section h4 {
+    margin-bottom: 1rem;
+}
+
+.footer-section p {
+    color: #a0aec0;
+    line-height: 1.8;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section ul li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-section a {
+    color: #a0aec0;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-section a:hover {
+    color: white;
+}
+
+.social-links {
+    display: flex;
+    gap: 1rem;
+}
+
+.social-links a {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s;
+}
+
+.social-links a:hover {
+    background: var(--primary);
+    transform: translateY(-3px);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: #a0aec0;
+}
+
+.footer-bottom i {
+    color: #ef4444;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        flex-direction: column;
+        padding: 2rem;
+        gap: 0;
+        transform: translateX(-100%);
+        transition: transform 0.3s;
+    }
+
+    .nav-menu.active {
+        transform: translateX(0);
+    }
+
+    .nav-menu li {
+        margin-bottom: 1rem;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.1rem;
+    }
+
+    .hero-stats {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .search-container {
+        flex-direction: column;
+        border-radius: 15px;
+    }
+
+    .search-btn {
+        border-radius: 0 0 15px 15px;
+    }
+
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+}
+    </style>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h2>EduHub</h2>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#notes">Notes</a></li>
+                <li><a href="#pyq">PYQ</a></li>
+                <li><a href="#resources">Resources</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Your Ultimate Study Partner</h1>
+            <p class="hero-subtitle">Access thousands of notes, previous year questions, and study materials - all in one place</p>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search for notes, subjects, PYQ..." class="search-input">
+                <button onclick="performSearch()" class="search-btn">
+                    <i class="fas fa-search"></i> Search
+                </button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <h3>5000+</h3>
+                    <p>Study Materials</p>
+                </div>
+                <div class="stat">
+                    <h3>50+</h3>
+                    <p>Subjects</p>
+                </div>
+                <div class="stat">
+                    <h3>10K+</h3>
+                    <p>Students</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="notes" class="section">
+        <div class="container">
+            <h2 class="section-title">📚 Subject Notes</h2>
+            <p class="section-subtitle">Comprehensive notes for all major subjects</p>
+            <div class="cards-grid" id="notesContainer"></div>
+        </div>
+    </section>
+
+    <section id="pyq" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">📝 Previous Year Questions</h2>
+            <p class="section-subtitle">Practice with solved PYQ papers</p>
+            <div class="cards-grid" id="pyqContainer"></div>
+        </div>
+    </section>
+
+    <section id="resources" class="section">
+        <div class="container">
+            <h2 class="section-title">🔗 Study Resources</h2>
+            <p class="section-subtitle">Curated learning platforms and tools</p>
+            <div class="cards-grid" id="resourcesContainer"></div>
+        </div>
+    </section>
+
+    <section id="searchSection" class="section" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">🔍 Search Results</h2>
+            <button onclick="clearSearch()" class="clear-btn">Clear Search</button>
+            <div class="cards-grid" id="searchResults"></div>
+        </div>
+    </section>
+
+    <section id="contact" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">📧 Get In Touch</h2>
+            <p class="section-subtitle">Have questions? We'd love to hear from you!</p>
+            <form class="contact-form" onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <input type="text" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Your Email" required>
+                </div>
+                <div class="form-group">
+                    <textarea placeholder="Your Message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-graduation-cap"></i> EduHub</h3>
+                    <p>Your trusted platform for quality study materials and academic resources.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#notes">Notes</a></li>
+                        <li><a href="#pyq">PYQ</a></li>
+                        <li><a href="#resources">Resources</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 EduHub. All rights reserved. Made with <i class="fas fa-heart"></i> for students</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+const notesData = [{id: 1, title: "Data Structures & Algorithms", subject: "Computer Science", icon: "💻", description: "Complete notes on arrays, linked lists, trees, graphs, sorting, and searching algorithms with examples.", downloads: 2543, rating: 4.8},{id: 2, title: "Calculus - Complete Guide", subject: "Mathematics", icon: "📐", description: "Differential and integral calculus, limits, derivatives, and applications with solved problems.", downloads: 1876, rating: 4.6},{id: 3, title: "Organic Chemistry", subject: "Chemistry", icon: "🧪", description: "Reactions, mechanisms, nomenclature, and functional groups explained in detail.", downloads: 1432, rating: 4.7},{id: 4, title: "Physics Mechanics", subject: "Physics", icon: "⚛️", description: "Newton's laws, motion, energy, momentum, and rotational dynamics with numerical problems.", downloads: 1654, rating: 4.5},{id: 5, title: "Database Management", subject: "Computer Science", icon: "🗄️", description: "SQL queries, normalization, ER diagrams, transactions, and ACID properties.", downloads: 2198, rating: 4.9},{id: 6, title: "English Literature", subject: "English", icon: "📖", description: "Poetry analysis, prose, drama, literary devices, and critical appreciation.", downloads: 987, rating: 4.4}];
+const pyqData = [{id: 1, title: "DSA PYQ 2024", subject: "Computer Science", icon: "📝", description: "Complete previous year questions with detailed solutions and explanations.", year: 2024, papers: 5},{id: 2, title: "Calculus PYQ 2023-24", subject: "Mathematics", icon: "📊", description: "Last 2 years question papers with step-by-step solutions.", year: 2024, papers: 8},{id: 3, title: "Chemistry PYQ 2024", subject: "Chemistry", icon: "🔬", description: "Solved previous year papers covering all topics comprehensively.", year: 2024, papers: 6},{id: 4, title: "Physics PYQ 2022-24", subject: "Physics", icon: "🌌", description: "3 years comprehensive question bank with detailed answers.", year: 2024, papers: 12},{id: 5, title: "DBMS PYQ 2024", subject: "Computer Science", icon: "💾", description: "Database exam papers with detailed solutions and explanations.", year: 2024, papers: 4},{id: 6, title: "English PYQ 2024", subject: "English", icon: "✍️", description: "Literature exam papers with model answers and analysis.", year: 2024, papers: 3}];
+const resourcesData = [{id: 1, title: "MIT OpenCourseWare", icon: "🎓", description: "Free lecture notes, exams, and videos from MIT courses across all subjects.", link: "https://ocw.mit.edu", category: "Online Courses"},{id: 2, title: "Khan Academy", icon: "📚", description: "Free world-class education with practice exercises and instructional videos.", link: "https://www.khanacademy.org", category: "Learning Platform"},{id: 3, title: "GeeksforGeeks", icon: "💡", description: "Computer science portal with tutorials, practice problems, and interview prep.", link: "https://www.geeksforgeeks.org", category: "Programming"},{id: 4, title: "Coursera", icon: "🌐", description: "Online courses from top universities and companies worldwide.", link: "https://www.coursera.org", category: "Online Courses"},{id: 5, title: "Stack Overflow", icon: "❓", description: "Largest online community for programmers to learn and share knowledge.", link: "https://stackoverflow.com", category: "Community"},{id: 6, title: "YouTube EDU", icon: "📹", description: "Educational video content from top educators and institutions.", link: "https://www.youtube.com/edu", category: "Video Learning"}];
+function populateNotes(){document.getElementById('notesContainer').innerHTML=notesData.map(note=>`<div class="card"><div class="card-icon">${note.icon}</div><h3>${note.title}</h3><div class="card-subject">${note.subject}</div><p>${note.description}</p><div class="card-meta"><span><i class="fas fa-download"></i> ${note.downloads}</span><span><i class="fas fa-star"></i> ${note.rating}</span></div><button class="card-btn" onclick="downloadItem('${note.title}')"><i class="fas fa-download"></i> Download</button></div>`).join('')}
+function populatePYQ(){document.getElementById('pyqContainer').innerHTML=pyqData.map(pyq=>`<div class="card"><div class="card-icon">${pyq.icon}</div><h3>${pyq.title}</h3><div class="card-subject">${pyq.subject}</div><p>${pyq.description}</p><div class="card-meta"><span><i class="fas fa-calendar"></i> ${pyq.year}</span><span><i class="fas fa-file-alt"></i> ${pyq.papers} Papers</span></div><button class="card-btn" onclick="downloadItem('${pyq.title}')"><i class="fas fa-download"></i> Download</button></div>`).join('')}
+function populateResources(){document.getElementById('resourcesContainer').innerHTML=resourcesData.map(resource=>`<div class="card"><div class="card-icon">${resource.icon}</div><h3>${resource.title}</h3><div class="card-subject">${resource.category}</div><p>${resource.description}</p><a href="${resource.link}" target="_blank" class="card-btn resource-link"><i class="fas fa-external-link-alt"></i> Visit Site</a></div>`).join('')}
+function performSearch(){const query=document.getElementById('searchInput').value.toLowerCase().trim();if(!query){alert('Please enter a search term');return}const allData=[...notesData.map(item=>({...item,type:'Note'})),...pyqData.map(item=>({...item,type:'PYQ'})),...resourcesData.map(item=>({...item,type:'Resource'}))];const results=allData.filter(item=>item.title.toLowerCase().includes(query)||(item.subject&&item.subject.toLowerCase().includes(query))||item.description.toLowerCase().includes(query)||(item.category&&item.category.toLowerCase().includes(query)));displaySearchResults(results)}
+function displaySearchResults(results){const searchSection=document.getElementById('searchSection');const resultsContainer=document.getElementById('searchResults');searchSection.style.display='block';searchSection.scrollIntoView({behavior:'smooth'});if(results.length===0){resultsContainer.innerHTML='<div class="card"><p style="text-align:center; color: #718096;">No results found. Try different keywords.</p></div>';return}resultsContainer.innerHTML=results.map(item=>`<div class="card"><div class="card-icon">${item.icon}</div><h3>${item.title}</h3><div class="card-subject">${item.subject||item.category} • ${item.type}</div><p>${item.description}</p>${item.type==='Resource'?`<a href="${item.link}" target="_blank" class="card-btn resource-link"><i class="fas fa-external-link-alt"></i> Visit Site</a>`:`<button class="card-btn" onclick="downloadItem('${item.title}')"><i class="fas fa-download"></i> Download</button>`}</div>`).join('')}
+function clearSearch(){document.getElementById('searchInput').value='';document.getElementById('searchSection').style.display='none';document.getElementById('home').scrollIntoView({behavior:'smooth'})}
+function downloadItem(title){alert(`📥 Downloading: ${title}\n\nThis is a demo. In production, this would start the actual download.`)}
+function handleSubmit(event){event.preventDefault();alert('✅ Thank you for your message! We will get back to you soon.');event.target.reset()}
+document.addEventListener('DOMContentLoaded',function(){const hamburger=document.getElementById('hamburger');const navMenu=document.getElementById('navMenu');hamburger.addEventListener('click',function(){navMenu.classList.toggle('active')});document.querySelectorAll('.nav-menu a').forEach(link=>{link.addEventListener('click',()=>{navMenu.classList.remove('active')})});document.getElementById('searchInput').addEventListener('keypress',function(e){if(e.key==='Enter'){performSearch()}});populateNotes();populatePYQ();populateResources()});
+    </script>
+</body>
+</html>
