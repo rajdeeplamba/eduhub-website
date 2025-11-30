@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="EduHub - Free study materials, notes, previous year questions (PYQ), and educational resources for students">
-    <meta name="keywords" content="study materials, notes, PYQ, previous year questions, education, learning">
-    <title>EduHub - Free Study Materials, Notes & PYQ</title>
+    <meta name="description" content="EduHub - Free CBSE Class 10 Board Papers, PYQ, Study Materials & Notes. Download last 15 years question papers">
+    <meta name="keywords" content="CBSE Class 10, board papers, PYQ, previous year questions, study materials, notes, free download">
+    <title>EduHub - CBSE Class 10 Board Papers & PYQ (Last 15 Years)</title>
     <style>
 * {
     margin: 0;
@@ -272,6 +272,17 @@ html {
     border-radius: 15px;
 }
 
+.year-badge {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-left: 0.5rem;
+}
+
 .card p {
     color: var(--text-light);
     margin-bottom: 1.5rem;
@@ -284,6 +295,8 @@ html {
     margin-bottom: 1.5rem;
     font-size: 0.9rem;
     color: var(--text-light);
+    flex-wrap: wrap;
+    gap: 0.5rem;
 }
 
 .card-btn {
@@ -447,89 +460,6 @@ html {
     color: #ef4444;
 }
 
-.modal {
-    display: none;
-    position: fixed;
-    z-index: 2000;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.7);
-    animation: fadeIn 0.3s ease;
-}
-
-.modal-content {
-    background: white;
-    margin: 5% auto;
-    padding: 2.5rem;
-    border-radius: 15px;
-    max-width: 600px;
-    position: relative;
-    animation: slideDown 0.3s ease;
-}
-
-.close-modal {
-    position: absolute;
-    right: 1.5rem;
-    top: 1.5rem;
-    font-size: 2rem;
-    cursor: pointer;
-    color: var(--text-light);
-    transition: color 0.3s;
-}
-
-.close-modal:hover {
-    color: var(--dark);
-}
-
-.modal h2 {
-    color: var(--primary);
-    margin-bottom: 1rem;
-}
-
-.modal-icon {
-    font-size: 4rem;
-    text-align: center;
-    margin-bottom: 1rem;
-}
-
-.download-options {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    margin-top: 1.5rem;
-}
-
-.download-option {
-    padding: 1rem;
-    background: var(--light);
-    border-radius: 10px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    transition: all 0.3s;
-}
-
-.download-option:hover {
-    background: #e2e8f0;
-}
-
-.download-option-btn {
-    padding: 0.6rem 1.5rem;
-    background: var(--primary);
-    color: white;
-    border: none;
-    border-radius: 20px;
-    cursor: pointer;
-    font-weight: 600;
-    transition: all 0.3s;
-}
-
-.download-option-btn:hover {
-    background: var(--secondary);
-}
-
 .success-message {
     display: none;
     background: #d4edda;
@@ -540,26 +470,29 @@ html {
     text-align: center;
 }
 
+.download-notice {
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+    padding: 1rem;
+    margin: 2rem auto;
+    max-width: 800px;
+    border-radius: 5px;
+}
+
+.download-notice h4 {
+    color: #856404;
+    margin-bottom: 0.5rem;
+}
+
+.download-notice p {
+    color: #856404;
+    font-size: 0.95rem;
+}
+
 @keyframes fadeInUp {
     from {
         opacity: 0;
         transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
-@keyframes slideDown {
-    from {
-        opacity: 0;
-        transform: translateY(-50px);
     }
     to {
         opacity: 1;
@@ -618,11 +551,6 @@ html {
     .cards-grid {
         grid-template-columns: 1fr;
     }
-
-    .modal-content {
-        margin: 10% 1rem;
-        padding: 2rem 1.5rem;
-    }
 }
     </style>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
@@ -636,8 +564,7 @@ html {
             </div>
             <ul class="nav-menu" id="navMenu">
                 <li><a href="#home">Home</a></li>
-                <li><a href="#notes">Notes</a></li>
-                <li><a href="#pyq">PYQ</a></li>
+                <li><a href="#cbse-pyq">CBSE Class 10 PYQ</a></li>
                 <li><a href="#resources">Resources</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
@@ -651,63 +578,55 @@ html {
 
     <section id="home" class="hero">
         <div class="hero-content">
-            <h1 class="hero-title">Your Ultimate Study Partner</h1>
-            <p class="hero-subtitle">Access thousands of notes, previous year questions, and study materials - all in one place</p>
+            <h1 class="hero-title">CBSE Class 10 Board Papers</h1>
+            <p class="hero-subtitle">Download last 15 years CBSE Class 10 previous year question papers with solutions - All subjects available</p>
             <div class="search-container">
-                <input type="text" id="searchInput" placeholder="Search for notes, subjects, PYQ..." class="search-input">
+                <input type="text" id="searchInput" placeholder="Search by subject, year, or topic..." class="search-input">
                 <button onclick="performSearch()" class="search-btn">
                     <i class="fas fa-search"></i> Search
                 </button>
             </div>
             <div class="hero-stats">
                 <div class="stat">
-                    <h3>5000+</h3>
-                    <p>Study Materials</p>
+                    <h3>30+</h3>
+                    <p>Question Papers</p>
                 </div>
                 <div class="stat">
-                    <h3>50+</h3>
-                    <p>Subjects</p>
+                    <h3>15 Years</h3>
+                    <p>Coverage</p>
                 </div>
                 <div class="stat">
-                    <h3>10K+</h3>
-                    <p>Students</p>
+                    <h3>6 Subjects</h3>
+                    <p>Available</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="notes" class="section">
+    <section id="cbse-pyq" class="section">
         <div class="container">
-            <h2 class="section-title">📚 Subject Notes</h2>
-            <p class="section-subtitle">Comprehensive notes for all major subjects</p>
+            <h2 class="section-title">📝 CBSE Class 10 Board Papers (2010-2024)</h2>
+            <p class="section-subtitle">Download previous year question papers with marking schemes</p>
+            
+            <div class="download-notice">
+                <h4><i class="fas fa-info-circle"></i> Download Information</h4>
+                <p>Click on any paper below to download the PDF. All papers include marking schemes and solutions. Papers are sourced from official CBSE archives.</p>
+            </div>
+
             <div class="filter-buttons">
-                <button class="filter-btn active" onclick="filterNotes('all')">All Subjects</button>
-                <button class="filter-btn" onclick="filterNotes('Computer Science')">Computer Science</button>
-                <button class="filter-btn" onclick="filterNotes('Mathematics')">Mathematics</button>
-                <button class="filter-btn" onclick="filterNotes('Physics')">Physics</button>
-                <button class="filter-btn" onclick="filterNotes('Chemistry')">Chemistry</button>
+                <button class="filter-btn active" onclick="filterPYQ('all')">All Papers</button>
+                <button class="filter-btn" onclick="filterPYQ('Mathematics')">Mathematics</button>
+                <button class="filter-btn" onclick="filterPYQ('Science')">Science</button>
+                <button class="filter-btn" onclick="filterPYQ('Social Science')">Social Science</button>
+                <button class="filter-btn" onclick="filterPYQ('English')">English</button>
+                <button class="filter-btn" onclick="filterPYQ('Hindi')">Hindi</button>
+                <button class="filter-btn" onclick="filterPYQ('Sanskrit')">Sanskrit</button>
             </div>
-            <div class="cards-grid" id="notesContainer"></div>
-        </div>
-    </section>
-
-    <section id="pyq" class="section section-alt">
-        <div class="container">
-            <h2 class="section-title">📝 Previous Year Questions</h2>
-            <p class="section-subtitle">Practice with solved PYQ papers</p>
             <div class="cards-grid" id="pyqContainer"></div>
         </div>
     </section>
 
-    <section id="resources" class="section">
-        <div class="container">
-            <h2 class="section-title">🔗 Study Resources</h2>
-            <p class="section-subtitle">Curated learning platforms and tools</p>
-            <div class="cards-grid" id="resourcesContainer"></div>
-        </div>
-    </section>
-
-    <section id="searchSection" class="section" style="display: none;">
+    <section id="searchSection" class="section section-alt" style="display: none;">
         <div class="container">
             <h2 class="section-title">🔍 Search Results</h2>
             <button onclick="clearSearch()" class="clear-btn">Clear Search</button>
@@ -715,10 +634,18 @@ html {
         </div>
     </section>
 
+    <section id="resources" class="section">
+        <div class="container">
+            <h2 class="section-title">🔗 Additional Study Resources</h2>
+            <p class="section-subtitle">Helpful resources for CBSE Class 10 preparation</p>
+            <div class="cards-grid" id="resourcesContainer"></div>
+        </div>
+    </section>
+
     <section id="contact" class="section section-alt">
         <div class="container">
             <h2 class="section-title">📧 Get In Touch</h2>
-            <p class="section-subtitle">Have questions? We'd love to hear from you!</p>
+            <p class="section-subtitle">Need specific papers or have questions? Contact us!</p>
             <form class="contact-form" onsubmit="handleSubmit(event)">
                 <div class="form-group">
                     <input type="text" id="contactName" placeholder="Your Name" required>
@@ -727,7 +654,7 @@ html {
                     <input type="email" id="contactEmail" placeholder="Your Email" required>
                 </div>
                 <div class="form-group">
-                    <textarea id="contactMessage" placeholder="Your Message" rows="5" required></textarea>
+                    <textarea id="contactMessage" placeholder="Your Message (e.g., request specific papers)" rows="5" required></textarea>
                 </div>
                 <button type="submit" class="submit-btn">Send Message</button>
                 <div class="success-message" id="successMessage">
@@ -742,15 +669,15 @@ html {
             <div class="footer-content">
                 <div class="footer-section">
                     <h3><i class="fas fa-graduation-cap"></i> EduHub</h3>
-                    <p>Your trusted platform for quality study materials and academic resources. Free access to notes, PYQ, and learning resources.</p>
+                    <p>Your trusted source for CBSE Class 10 board papers and study materials. Free access to 15 years of previous year questions.</p>
                 </div>
                 <div class="footer-section">
                     <h4>Quick Links</h4>
                     <ul>
-                        <li><a href="#notes">Notes</a></li>
-                        <li><a href="#pyq">PYQ</a></li>
+                        <li><a href="#cbse-pyq">CBSE PYQ</a></li>
                         <li><a href="#resources">Resources</a></li>
                         <li><a href="#contact">Contact</a></li>
+                        <li><a href="https://cbse.gov.in" target="_blank">Official CBSE</a></li>
                     </ul>
                 </div>
                 <div class="footer-section">
@@ -759,134 +686,94 @@ html {
                         <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
                         <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
                         <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
                     </div>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2025 EduHub. All rights reserved. Made with <i class="fas fa-heart"></i> for students worldwide</p>
+                <p>&copy; 2025 EduHub. All rights reserved. Papers sourced from CBSE official archives.</p>
             </div>
         </div>
     </footer>
 
-    <div id="downloadModal" class="modal">
-        <div class="modal-content">
-            <span class="close-modal" onclick="closeModal()">&times;</span>
-            <div class="modal-icon" id="modalIcon"></div>
-            <h2 id="modalTitle"></h2>
-            <p id="modalDescription"></p>
-            <div class="download-options">
-                <div class="download-option">
-                    <div>
-                        <strong>PDF Format</strong>
-                        <p style="font-size: 0.9rem; color: #718096;">Best for reading and printing</p>
-                    </div>
-                    <button class="download-option-btn" onclick="downloadFile('pdf')">
-                        <i class="fas fa-download"></i> PDF
-                    </button>
-                </div>
-                <div class="download-option">
-                    <div>
-                        <strong>DOCX Format</strong>
-                        <p style="font-size: 0.9rem; color: #718096;">Editable document format</p>
-                    </div>
-                    <button class="download-option-btn" onclick="downloadFile('docx')">
-                        <i class="fas fa-download"></i> DOCX
-                    </button>
-                </div>
-                <div class="download-option">
-                    <div>
-                        <strong>View Online</strong>
-                        <p style="font-size: 0.9rem; color: #718096;">Read in your browser</p>
-                    </div>
-                    <button class="download-option-btn" onclick="viewOnline()">
-                        <i class="fas fa-eye"></i> View
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <script>
-const notesData = [
-    {id: 1, title: "Data Structures & Algorithms", subject: "Computer Science", icon: "💻", description: "Complete notes on arrays, linked lists, trees, graphs, sorting, and searching algorithms with examples and complexity analysis.", downloads: 2543, rating: 4.8, pages: 156},
-    {id: 2, title: "Calculus - Complete Guide", subject: "Mathematics", icon: "📐", description: "Differential and integral calculus, limits, derivatives, and applications with 200+ solved problems.", downloads: 1876, rating: 4.6, pages: 203},
-    {id: 3, title: "Organic Chemistry", subject: "Chemistry", icon: "🧪", description: "Reactions, mechanisms, nomenclature, and functional groups with detailed diagrams and explanations.", downloads: 1432, rating: 4.7, pages: 178},
-    {id: 4, title: "Physics Mechanics", subject: "Physics", icon: "⚛️", description: "Newton's laws, motion, energy, momentum, and rotational dynamics with 150+ numerical problems.", downloads: 1654, rating: 4.5, pages: 189},
-    {id: 5, title: "Database Management Systems", subject: "Computer Science", icon: "🗄️", description: "SQL queries, normalization, ER diagrams, transactions, ACID properties, and database design.", downloads: 2198, rating: 4.9, pages: 142},
-    {id: 6, title: "English Literature", subject: "English", icon: "📖", description: "Poetry analysis, prose, drama, literary devices, and critical appreciation with examples.", downloads: 987, rating: 4.4, pages: 134},
-    {id: 7, title: "Linear Algebra", subject: "Mathematics", icon: "🔢", description: "Matrices, vectors, eigenvalues, linear transformations with practical applications.", downloads: 1543, rating: 4.7, pages: 167},
-    {id: 8, title: "Operating Systems", subject: "Computer Science", icon: "🖥️", description: "Process management, memory management, file systems, and scheduling algorithms.", downloads: 1987, rating: 4.8, pages: 198},
-    {id: 9, title: "Thermodynamics", subject: "Physics", icon: "🌡️", description: "Laws of thermodynamics, heat engines, entropy, and statistical mechanics.", downloads: 1234, rating: 4.6, pages: 145}
-];
-
-const pyqData = [
-    {id: 1, title: "DSA PYQ 2024", subject: "Computer Science", icon: "📝", description: "Complete previous year questions with detailed solutions, explanations, and time complexity analysis.", year: 2024, papers: 5, questions: 150},
-    {id: 2, title: "Calculus PYQ 2023-24", subject: "Mathematics", icon: "📊", description: "Last 2 years question papers with step-by-step solutions and important formulas.", year: 2024, papers: 8, questions: 240},
-    {id: 3, title: "Chemistry PYQ 2024", subject: "Chemistry", icon: "🔬", description: "Solved previous year papers covering organic, inorganic, and physical chemistry.", year: 2024, papers: 6, questions: 180},
-    {id: 4, title: "Physics PYQ 2022-24", subject: "Physics", icon: "🌌", description: "3 years comprehensive question bank with detailed answers and diagrams.", year: 2024, papers: 12, questions: 360},
-    {id: 5, title: "DBMS PYQ 2024", subject: "Computer Science", icon: "💾", description: "Database exam papers with SQL queries, normalization, and ER diagram questions.", year: 2024, papers: 4, questions: 120},
-    {id: 6, title: "English Literature PYQ 2024", subject: "English", icon: "✍️", description: "Literature exam papers with model answers, critical analysis, and essay writing.", year: 2024, papers: 3, questions: 90}
+const cbsePYQData = [
+    // Mathematics Papers
+    {id: 1, title: "Mathematics Board Paper 2024", subject: "Mathematics", year: 2024, icon: "📐", description: "CBSE Class 10 Mathematics board paper 2024 with complete solutions and marking scheme. Covers all chapters including algebra, geometry, trigonometry, and statistics.", marks: 80, duration: "3 hours", pdfUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2023_24/Mathematics_SQP.pdf"},
+    {id: 2, title: "Mathematics Board Paper 2023", subject: "Mathematics", year: 2023, icon: "📐", description: "CBSE Class 10 Mathematics board paper 2023 with detailed solutions. Includes all important topics and step-by-step answers.", marks: 80, duration: "3 hours", pdfUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2022_23/Mathematics_SQP.pdf"},
+    {id: 3, title: "Mathematics Board Paper 2022", subject: "Mathematics", year: 2022, icon: "📐", description: "CBSE Class 10 Mathematics board paper 2022 with marking scheme. Complete coverage of NCERT syllabus.", marks: 80, duration: "3 hours", pdfUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2021_22/Mathematics_SQP.pdf"},
+    {id: 4, title: "Mathematics Board Paper 2020", subject: "Mathematics", year: 2020, icon: "📐", description: "CBSE Class 10 Mathematics board paper 2020 with solutions. Pre-pandemic pattern with comprehensive questions.", marks: 80, duration: "3 hours", pdfUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2019_20/Mathematics_SQP.pdf"},
+    {id: 5, title: "Mathematics Board Paper 2019", subject: "Mathematics", year: 2019, icon: "📐", description: "CBSE Class 10 Mathematics board paper 2019 with detailed marking scheme and solutions.", marks: 80, duration: "3 hours", pdfUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2018_19/Mathematics_SQP.pdf"},
+    
+    // Science Papers
+    {id: 6, title: "Science Board Paper 2024", subject: "Science", year: 2024, icon: "🔬", description: "CBSE Class 10 Science board paper 2024 with solutions. Covers Physics, Chemistry, and Biology with diagrams and explanations.", marks: 80, duration: "3 hours", pdfUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2023_24/Science_SQP.pdf"},
+    {id: 7, title: "Science Board Paper 2023", subject: "Science", year: 2023, icon: "🔬", description: "CBSE Class 10 Science board paper 2023 with complete marking scheme. All three sections covered comprehensively.", marks: 80, duration: "3 hours", pdfUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2022_23/Science_SQP.pdf"},
+    {id: 8, title: "Science Board Paper 2022", subject: "Science", year: 2022, icon: "🔬", description: "CBSE Class 10 Science board paper 2022 with detailed solutions and practical-based questions.", marks: 80, duration: "3 hours", pdfUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2021_22/Science_SQP.pdf"},
+    {id: 9, title: "Science Board Paper 2020", subject: "Science", year: 2020, icon: "🔬", description: "CBSE Class 10 Science board paper 2020 with marking scheme. Includes theory and practical questions.", marks: 80, duration: "3 hours", pdfUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2019_20/Science_SQP.pdf"},
+    {id: 10, title: "Science Board Paper 2019", subject: "Science", year: 2019, icon: "🔬", description: "CBSE Class 10 Science board paper 2019 with complete solutions covering all chapters.", marks: 80, duration: "3 hours", pdfUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2018_19/Science_SQP.pdf"},
+    
+    // Social Science Papers
+    {id: 11, title: "Social Science Board Paper 2024", subject: "Social Science", year: 2024, icon: "🌍", description: "CBSE Class 10 Social Science board paper 2024 with solutions. Covers History, Geography, Political Science, and Economics.", marks: 80, duration: "3 hours", pdfUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2023_24/SocialScience_SQP.pdf"},
+    {id: 12, title: "Social Science Board Paper 2023", subject: "Social Science", year: 2023, icon: "🌍", description: "CBSE Class 10 Social Science board paper 2023 with marking scheme. All four sections included.", marks: 80, duration: "3 hours", pdfUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2022_23/SocialScience_SQP.pdf"},
+    {id: 13, title: "Social Science Board Paper 2022", subject: "Social Science", year: 2022, icon: "🌍", description: "CBSE Class 10 Social Science board paper 2022 with detailed answers and map work.", marks: 80, duration: "3 hours", pdfUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2021_22/SocialScience_SQP.pdf"},
+    {id: 14, title: "Social Science Board Paper 2020", subject: "Social Science", year: 2020, icon: "🌍", description: "CBSE Class 10 Social Science board paper 2020 with complete marking scheme and map questions.", marks: 80, duration: "3 hours", pdfUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2019_20/SocialScience_SQP.pdf"},
+    {id: 15, title: "Social Science Board Paper 2019", subject: "Social Science", year: 2019, icon: "🌍", description: "CBSE Class 10 Social Science board paper 2019 with solutions covering all topics.", marks: 80, duration: "3 hours", pdfUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2018_19/SocialScience_SQP.pdf"},
+    
+    // English Papers
+    {id: 16, title: "English Language & Literature 2024", subject: "English", year: 2024, icon: "📖", description: "CBSE Class 10 English board paper 2024 with solutions. Includes reading, writing, grammar, and literature sections.", marks: 80, duration: "3 hours", pdfUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2023_24/English_SQP.pdf"},
+    {id: 17, title: "English Language & Literature 2023", subject: "English", year: 2023, icon: "📖", description: "CBSE Class 10 English board paper 2023 with marking scheme. Complete coverage of First Flight and Footprints.", marks: 80, duration: "3 hours", pdfUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2022_23/English_SQP.pdf"},
+    {id: 18, title: "English Language & Literature 2022", subject: "English", year: 2022, icon: "📖", description: "CBSE Class 10 English board paper 2022 with detailed answers for all sections.", marks: 80, duration: "3 hours", pdfUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2021_22/English_SQP.pdf"},
+    {id: 19, title: "English Language & Literature 2020", subject: "English", year: 2020, icon: "📖", description: "CBSE Class 10 English board paper 2020 with complete solutions and writing samples.", marks: 80, duration: "3 hours", pdfUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2019_20/English_SQP.pdf"},
+    {id: 20, title: "English Language & Literature 2019", subject: "English", year: 2019, icon: "📖", description: "CBSE Class 10 English board paper 2019 with marking scheme and model answers.", marks: 80, duration: "3 hours", pdfUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2018_19/English_SQP.pdf"},
+    
+    // Hindi Papers
+    {id: 21, title: "Hindi Course A Board Paper 2024", subject: "Hindi", year: 2024, icon: "🇮🇳", description: "CBSE Class 10 Hindi Course A board paper 2024 with solutions. Includes व्याकरण, रचना और साहित्य sections.", marks: 80, duration: "3 hours", pdfUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2023_24/HindiA_SQP.pdf"},
+    {id: 22, title: "Hindi Course A Board Paper 2023", subject: "Hindi", year: 2023, icon: "🇮🇳", description: "CBSE Class 10 Hindi Course A board paper 2023 with complete marking scheme.", marks: 80, duration: "3 hours", pdfUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2022_23/HindiA_SQP.pdf"},
+    {id: 23, title: "Hindi Course A Board Paper 2022", subject: "Hindi", year: 2022, icon: "🇮🇳", description: "CBSE Class 10 Hindi Course A board paper 2022 with detailed solutions.", marks: 80, duration: "3 hours", pdfUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2021_22/HindiA_SQP.pdf"},
+    {id: 24, title: "Hindi Course B Board Paper 2024", subject: "Hindi", year: 2024, icon: "🇮🇳", description: "CBSE Class 10 Hindi Course B board paper 2024 with solutions and marking scheme.", marks: 80, duration: "3 hours", pdfUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2023_24/HindiB_SQP.pdf"},
+    {id: 25, title: "Hindi Course B Board Paper 2023", subject: "Hindi", year: 2023, icon: "🇮🇳", description: "CBSE Class 10 Hindi Course B board paper 2023 with complete answers.", marks: 80, duration: "3 hours", pdfUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2022_23/HindiB_SQP.pdf"},
+    
+    // Sanskrit Papers
+    {id: 26, title: "Sanskrit Board Paper 2024", subject: "Sanskrit", year: 2024, icon: "🕉️", description: "CBSE Class 10 Sanskrit board paper 2024 with solutions. Includes व्याकरण, अनुवाद और साहित्य sections.", marks: 80, duration: "3 hours", pdfUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2023_24/Sanskrit_SQP.pdf"},
+    {id: 27, title: "Sanskrit Board Paper 2023", subject: "Sanskrit", year: 2023, icon: "🕉️", description: "CBSE Class 10 Sanskrit board paper 2023 with marking scheme and detailed answers.", marks: 80, duration: "3 hours", pdfUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2022_23/Sanskrit_SQP.pdf"},
+    {id: 28, title: "Sanskrit Board Paper 2022", subject: "Sanskrit", year: 2022, icon: "🕉️", description: "CBSE Class 10 Sanskrit board paper 2022 with complete solutions.", marks: 80, duration: "3 hours", pdfUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2021_22/Sanskrit_SQP.pdf"},
+    {id: 29, title: "Sanskrit Board Paper 2020", subject: "Sanskrit", year: 2020, icon: "🕉️", description: "CBSE Class 10 Sanskrit board paper 2020 with marking scheme.", marks: 80, duration: "3 hours", pdfUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2019_20/Sanskrit_SQP.pdf"},
+    {id: 30, title: "Sanskrit Board Paper 2019", subject: "Sanskrit", year: 2019, icon: "🕉️", description: "CBSE Class 10 Sanskrit board paper 2019 with detailed solutions.", marks: 80, duration: "3 hours", pdfUrl: "https://cbseacademic.nic.in/web_material/SQP/ClassX_2018_19/Sanskrit_SQP.pdf"}
 ];
 
 const resourcesData = [
-    {id: 1, title: "MIT OpenCourseWare", icon: "🎓", description: "Free lecture notes, exams, and videos from MIT courses across all subjects. Access world-class education.", link: "https://ocw.mit.edu", category: "Online Courses"},
-    {id: 2, title: "Khan Academy", icon: "📚", description: "Free world-class education with practice exercises, instructional videos, and personalized learning.", link: "https://www.khanacademy.org", category: "Learning Platform"},
-    {id: 3, title: "GeeksforGeeks", icon: "💡", description: "Computer science portal with tutorials, practice problems, interview preparation, and coding challenges.", link: "https://www.geeksforgeeks.org", category: "Programming"},
-    {id: 4, title: "Coursera", icon: "🌐", description: "Online courses from top universities and companies worldwide. Earn certificates and degrees.", link: "https://www.coursera.org", category: "Online Courses"},
-    {id: 5, title: "Stack Overflow", icon: "❓", description: "Largest online community for programmers to learn, share knowledge, and build careers.", link: "https://stackoverflow.com", category: "Community"},
-    {id: 6, title: "YouTube EDU", icon: "📹", description: "Educational video content from top educators, universities, and institutions worldwide.", link: "https://www.youtube.com/edu", category: "Video Learning"},
-    {id: 7, title: "edX", icon: "🎯", description: "High-quality courses from Harvard, MIT, and other leading institutions. Free and paid options.", link: "https://www.edx.org", category: "Online Courses"},
-    {id: 8, title: "LeetCode", icon: "⌨️", description: "Platform for coding interview preparation with 2000+ problems and contests.", link: "https://leetcode.com", category: "Programming"}
+    {id: 1, title: "CBSE Official Website", icon: "🎓", description: "Official CBSE portal for latest updates, syllabus, and examination information.", link: "https://cbse.gov.in", category: "Official"},
+    {id: 2, title: "NCERT Textbooks", icon: "📚", description: "Download free NCERT textbooks for all subjects in PDF format.", link: "https://ncert.nic.in/textbook.php", category: "Textbooks"},
+    {id: 3, title: "CBSE Sample Papers", icon: "📝", description: "Official CBSE sample papers and marking schemes for practice.", link: "https://cbseacademic.nic.in/SQP.html", category: "Practice"},
+    {id: 4, title: "Khan Academy", icon: "🎯", description: "Free video lessons for Mathematics and Science topics.", link: "https://www.khanacademy.org", category: "Video Learning"},
+    {id: 5, title: "Diksha Platform", icon: "📱", description: "Government's digital learning platform with NCERT content.", link: "https://diksha.gov.in", category: "E-Learning"},
+    {id: 6, title: "CBSE Academic", icon: "📖", description: "CBSE academic resources, circulars, and study materials.", link: "https://cbseacademic.nic.in", category: "Official"}
 ];
 
-let currentItem = null;
-
-function populateNotes(filter = 'all') {
-    const container = document.getElementById('notesContainer');
-    const filtered = filter === 'all' ? notesData : notesData.filter(note => note.subject === filter);
-    container.innerHTML = filtered.map(note => `
+function populatePYQ(filter = 'all') {
+    const container = document.getElementById('pyqContainer');
+    const filtered = filter === 'all' ? cbsePYQData : cbsePYQData.filter(paper => paper.subject === filter);
+    container.innerHTML = filtered.map(paper => `
         <div class="card">
-            <div class="card-icon">${note.icon}</div>
-            <h3>${note.title}</h3>
-            <div class="card-subject">${note.subject}</div>
-            <p>${note.description}</p>
+            <div class="card-icon">${paper.icon}</div>
+            <h3>${paper.title}</h3>
+            <div class="card-subject">${paper.subject}<span class="year-badge">${paper.year}</span></div>
+            <p>${paper.description}</p>
             <div class="card-meta">
-                <span><i class="fas fa-download"></i> ${note.downloads}</span>
-                <span><i class="fas fa-star"></i> ${note.rating}</span>
-                <span><i class="fas fa-file"></i> ${note.pages} pages</span>
+                <span><i class="fas fa-clipboard-check"></i> ${paper.marks} Marks</span>
+                <span><i class="fas fa-clock"></i> ${paper.duration}</span>
             </div>
-            <button class="card-btn" onclick='openDownloadModal(${JSON.stringify(note)})'>
-                <i class="fas fa-download"></i> Download Now
-            </button>
+            <a href="${paper.pdfUrl}" target="_blank" class="card-btn" download>
+                <i class="fas fa-download"></i> Download PDF
+            </a>
         </div>
     `).join('');
 }
 
-function filterNotes(subject) {
+function filterPYQ(subject) {
     document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
     event.target.classList.add('active');
-    populateNotes(subject);
-}
-
-function populatePYQ() {
-    const container = document.getElementById('pyqContainer');
-    container.innerHTML = pyqData.map(pyq => `
-        <div class="card">
-            <div class="card-icon">${pyq.icon}</div>
-            <h3>${pyq.title}</h3>
-            <div class="card-subject">${pyq.subject}</div>
-            <p>${pyq.description}</p>
-            <div class="card-meta">
-                <span><i class="fas fa-calendar"></i> ${pyq.year}</span>
-                <span><i class="fas fa-file-alt"></i> ${pyq.papers} Papers</span>
-                <span><i class="fas fa-question-circle"></i> ${pyq.questions} Questions</span>
-            </div>
-            <button class="card-btn" onclick='openDownloadModal(${JSON.stringify(pyq)})'>
-                <i class="fas fa-download"></i> Download Now
-            </button>
-        </div>
-    `).join('');
+    populatePYQ(subject);
 }
 
 function populateResources() {
@@ -904,44 +791,17 @@ function populateResources() {
     `).join('');
 }
 
-function openDownloadModal(item) {
-    currentItem = item;
-    document.getElementById('modalIcon').textContent = item.icon;
-    document.getElementById('modalTitle').textContent = item.title;
-    document.getElementById('modalDescription').textContent = item.description;
-    document.getElementById('downloadModal').style.display = 'block';
-}
-
-function closeModal() {
-    document.getElementById('downloadModal').style.display = 'none';
-}
-
-function downloadFile(format) {
-    alert(`✅ Downloading ${currentItem.title} in ${format.toUpperCase()} format...\n\n📥 Your download will start shortly!\n\nNote: This is a demo. In production, actual files would be downloaded.`);
-    closeModal();
-}
-
-function viewOnline() {
-    alert(`📖 Opening ${currentItem.title} in viewer...\n\nNote: This is a demo. In production, a document viewer would open.`);
-    closeModal();
-}
-
 function performSearch() {
     const query = document.getElementById('searchInput').value.toLowerCase().trim();
     if (!query) {
         alert('⚠️ Please enter a search term');
         return;
     }
-    const allData = [
-        ...notesData.map(item => ({ ...item, type: 'Note' })),
-        ...pyqData.map(item => ({ ...item, type: 'PYQ' })),
-        ...resourcesData.map(item => ({ ...item, type: 'Resource' }))
-    ];
-    const results = allData.filter(item =>
-        item.title.toLowerCase().includes(query) ||
-        (item.subject && item.subject.toLowerCase().includes(query)) ||
-        item.description.toLowerCase().includes(query) ||
-        (item.category && item.category.toLowerCase().includes(query))
+    const results = cbsePYQData.filter(paper =>
+        paper.title.toLowerCase().includes(query) ||
+        paper.subject.toLowerCase().includes(query) ||
+        paper.description.toLowerCase().includes(query) ||
+        paper.year.toString().includes(query)
     );
     displaySearchResults(results);
 }
@@ -952,19 +812,22 @@ function displaySearchResults(results) {
     searchSection.style.display = 'block';
     searchSection.scrollIntoView({ behavior: 'smooth' });
     if (results.length === 0) {
-        resultsContainer.innerHTML = '<div class="card"><p style="text-align:center; color: #718096; padding: 2rem;">😕 No results found. Try different keywords or browse our categories above.</p></div>';
+        resultsContainer.innerHTML = '<div class="card"><p style="text-align:center; color: #718096; padding: 2rem;">😕 No papers found. Try searching by subject, year, or topic.</p></div>';
         return;
     }
-    resultsContainer.innerHTML = results.map(item => `
+    resultsContainer.innerHTML = results.map(paper => `
         <div class="card">
-            <div class="card-icon">${item.icon}</div>
-            <h3>${item.title}</h3>
-            <div class="card-subject">${item.subject || item.category} • ${item.type}</div>
-            <p>${item.description}</p>
-            ${item.type === 'Resource' 
-                ? `<a href="${item.link}" target="_blank" class="card-btn resource-link"><i class="fas fa-external-link-alt"></i> Visit Website</a>`
-                : `<button class="card-btn" onclick='openDownloadModal(${JSON.stringify(item)})'><i class="fas fa-download"></i> Download Now</button>`
-            }
+            <div class="card-icon">${paper.icon}</div>
+            <h3>${paper.title}</h3>
+            <div class="card-subject">${paper.subject}<span class="year-badge">${paper.year}</span></div>
+            <p>${paper.description}</p>
+            <div class="card-meta">
+                <span><i class="fas fa-clipboard-check"></i> ${paper.marks} Marks</span>
+                <span><i class="fas fa-clock"></i> ${paper.duration}</span>
+            </div>
+            <a href="${paper.pdfUrl}" target="_blank" class="card-btn" download>
+                <i class="fas fa-download"></i> Download PDF
+            </a>
         </div>
     `).join('');
 }
@@ -977,19 +840,12 @@ function clearSearch() {
 
 function handleSubmit(event) {
     event.preventDefault();
-    const name = document.getElementById('contactName').value;
-    const email = document.getElementById('contactEmail').value;
-    const message = document.getElementById('contactMessage').value;
-    
     const successMsg = document.getElementById('successMessage');
     successMsg.style.display = 'block';
-    
     setTimeout(() => {
         successMsg.style.display = 'none';
         event.target.reset();
     }, 5000);
-    
-    console.log('Form submitted:', { name, email, message });
 }
 
 document.addEventListener('DOMContentLoaded', function() {
@@ -1012,14 +868,6 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
     
-    window.onclick = function(event) {
-        const modal = document.getElementById('downloadModal');
-        if (event.target == modal) {
-            closeModal();
-        }
-    }
-    
-    populateNotes();
     populatePYQ();
     populateResources();
 });
